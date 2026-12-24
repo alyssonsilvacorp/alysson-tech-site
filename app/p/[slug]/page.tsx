@@ -7,6 +7,7 @@ import {
   type SmartBusiness,
   type SmartBusinessAction,
 } from "../../../lib/smart-business";
+import DeboraMultilink from "../../../components/smart/DeboraMultilink";
 import PixCopy from "../../../components/smart/PixCopy";
 import FenniMultilink from "../../../components/smart/FenniMultilink";
 import LimaMultilink from "../../../components/smart/LimaMultilink";
@@ -22,6 +23,9 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "debora-nascimento") {
+    return { title: "Débora Nascimento | Atendimento comercial", description: "Conheça as opções de consórcio e agende uma visita.", robots: { index: false, follow: false } };
+  }
   if (slug === "alysson-tech") {
     return {
       title: "Alysson Tech | Tecnologia prática para negócios reais",
@@ -248,6 +252,9 @@ export default async function SmartBusinessPage({ params }: PageProps) {
 
   if (!business) notFound();
 
+  if (business.slug === "debora-nascimento") {
+    return <DeboraMultilink business={business} />;
+  }
   if (business.slug === "otica-fenni") {
     return <FenniMultilink business={business} />;
   }
