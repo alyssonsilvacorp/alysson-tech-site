@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { SmartBusiness } from "../../lib/smart-business";
 import styles from "./DeboraMultilink.module.css";
+import DeboraBackground from "./DeboraBackground";
 
 export default function DeboraMultilink({ business }: { business: SmartBusiness }) {
   const phone = business.whatsappNumber?.replace(/\D/g, "") ?? "";
@@ -15,7 +16,7 @@ export default function DeboraMultilink({ business }: { business: SmartBusiness 
     ["Conhecer outras modalidades", "Gostaria de conhecer outras modalidades de consórcio."],
     ["Fale comigo pelo WhatsApp", "Gostaria de conhecer as opções disponíveis."]
   ];
-  return <main className={styles.page}><div className={styles.shell}>
+  return <main className={styles.page}><DeboraBackground /><div className={styles.shell}>
     <header className={styles.header}>
       {photo ? <img className={styles.photo} src={photo} alt="Débora Nascimento" width={112} height={112}/> : <div className={styles.photo} aria-hidden="true">DN</div>}
       <h1>{business.name}</h1><p>Atendimento comercial</p>
