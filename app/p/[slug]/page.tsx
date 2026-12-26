@@ -24,7 +24,19 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   if (slug === "debora-nascimento") {
-    return { title: "Débora Nascimento | Atendimento comercial", description: "Conheça as opções de consórcio e agende uma visita.", robots: { index: false, follow: false } };
+    return {
+      title: "Débora Nascimento | Atendimento comercial",
+      description: "Conheça as opções de consórcio e agende uma visita.",
+      alternates: { canonical: "/p/debora-nascimento" },
+      robots: { index: false, follow: false },
+      openGraph: {
+        title: "Débora Nascimento | Atendimento comercial",
+        description: "Vamos conversar sobre seus planos e agendar uma visita ao escritório?",
+        url: "/p/debora-nascimento", locale: "pt_BR", type: "website",
+        images: [{ url: "/p/debora-nascimento/portrait", width: 150, height: 150, alt: "Débora Nascimento" }],
+      },
+      twitter: { card: "summary", title: "Débora Nascimento | Atendimento comercial", description: "Agende uma visita ao escritório.", images: ["/p/debora-nascimento/portrait"] },
+    };
   }
   if (slug === "alysson-tech") {
     return {
