@@ -27,6 +27,6 @@ export default function DeboraMultilink({ business }: { business: SmartBusiness 
       {links.map(([label,message],i)=>{const href=whatsapp(message);return href ? <a key={label} className={i===0?styles.featured:styles.link} href={href} target="_blank" rel="noopener noreferrer">{label}<span aria-hidden="true">›</span></a>:null;})}
       {safe(business.mapsUrl) && <a className={styles.link} href={safe(business.mapsUrl)!} target="_blank" rel="noopener noreferrer"><span>Como chegar ao escritório{business.address && <small style={{display:"block",fontWeight:400,fontSize:12,marginTop:4}}>{business.address}</small>}</span><span aria-hidden="true">›</span></a>}
     </nav>
-    <footer className={styles.footer}><p>A contemplação ocorre por sorteio ou lance, conforme as regras do grupo. Consulte a administradora, taxas e condições antes de contratar.</p><p>TopLink · Alysson Tech</p></footer>
+    <footer className={styles.footer}><p>TopLink · Desenvolvido por <a href="https://alyssontech.com.br">Alysson Tech</a></p></footer>
   </div></main>;
 }
