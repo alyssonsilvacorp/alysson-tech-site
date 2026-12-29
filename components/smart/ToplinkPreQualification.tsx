@@ -11,6 +11,15 @@ type Props = {
   triggerClassName?: string;
 };
 
+function CategoryIcon({ icon }: { icon: NonNullable<LeadCategory["icon"]> }) {
+  return <svg className={styles.triggerIconDrawing} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    {icon === "home" && <><path d="M3 10.2 12 3l9 7.2M5.5 9v11h13V9M10 20v-6h4v6"/><path d="M8.4 11.5h1.2m4.8 0h1.2"/></>}
+    {icon === "car" && <><path d="m4 10 2-5h12l2 5M4 10h16l1 3v5H3v-5l1-3ZM5 18v2m14-2v2M6 14h2m8 0h2M10 17h4"/><path d="M2.4 9.5H4m16 0h1.6"/></>}
+    {icon === "motorcycle" && <><circle cx="5.1" cy="17.2" r="3.8"/><circle cx="19" cy="17.2" r="3.8"/><path d="m5.1 17.2 4.9-6.8 4 6.8h-4.5m5.5-8.6 4 8.6M14.8 8.6l-1.3-3h3.2M3.8 10.4H10l2.2-2.3h2.6M10 10.4l4.2 1.1"/></>}
+    {icon === "sparkles" && <><path d="M12 3.5c.8 4.6 3 6.8 7.5 7.5-4.5.8-6.7 3-7.5 7.5-.8-4.5-3-6.7-7.5-7.5 4.5-.7 6.7-2.9 7.5-7.5Z"/><path d="M19.5 3v5M17 5.5h5M5 17v4m-2-2h4"/></>}
+  </svg>;
+}
+
 export default function ToplinkPreQualification({ phone, contactName, categories, triggerClassName }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -78,7 +87,7 @@ export default function ToplinkPreQualification({ phone, contactName, categories
 
   return <>
     {categories.map(item => <button type="button" key={item.id} className={triggerClassName || styles.defaultTrigger} onClick={event => open(item, event.currentTarget)}>
-      {item.label}<span aria-hidden="true">›</span>
+      {item.icon ? <span className={styles.triggerLabel}><span className={styles.triggerIcon} aria-hidden="true"><CategoryIcon icon={item.icon}/></span><span>{item.label}</span></span> : item.label}<span aria-hidden="true">›</span>
     </button>)}
     <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="toplink-intake-title" aria-describedby="toplink-intake-description" onClose={reset}>
       {category && <>

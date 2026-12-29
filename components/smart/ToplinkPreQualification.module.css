@@ -35,3 +35,8 @@
 .dialog button:focus-visible,.dialog a:focus-visible,.dialog input:focus-visible { outline:3px solid #b28f50; outline-offset:3px; }
 @media(max-width:380px) { .dialog { padding:17px; } }
 @media(prefers-reduced-motion:reduce) { .dialog[open] { animation:none; } .progress span { transition:none; } }
+
+/* Optional category marks keep the existing compact link layout. */
+.triggerLabel { display:flex; align-items:center; gap:11px; min-width:0; flex:1; }
+.triggerIcon { display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px; border-radius:9px; background:rgba(167,138,85,.10); color:#805e36; }
+.triggerIconDrawing { display:block; width:23px; height:23px; }

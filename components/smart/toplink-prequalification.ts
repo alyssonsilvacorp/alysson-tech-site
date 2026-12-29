@@ -10,6 +10,7 @@ export type LeadCategory = {
   id: string;
   label: string;
   interest: string;
+  icon?: "home" | "car" | "motorcycle" | "sparkles";
   questions: readonly Question[];
 };
 const value = (prompt: string): Question => ({
@@ -26,7 +27,7 @@ const condition: Question = {
 };
 export const deboraCategories: readonly LeadCategory[] = [
   {
-    id: "imovel", label: "Quero conquistar meu imóvel", interest: "Imóvel",
+    id: "imovel", label: "Quero conquistar meu imóvel", interest: "Imóvel", icon: "home",
     questions: [
       { id: "property", prompt: "Qual tipo de imóvel você tem em mente?", summary: "Tipo de imóvel", kind: "choice", options: ["Casa", "Apartamento", "Terreno", "Outro"] },
       value("Qual valor aproximado do imóvel você procura?"),
@@ -35,21 +36,21 @@ export const deboraCategories: readonly LeadCategory[] = [
     ],
   },
   {
-    id: "carro", label: "Quero conquistar meu carro", interest: "Carro",
+    id: "carro", label: "Quero conquistar meu carro", interest: "Carro", icon: "car",
     questions: [
       { id: "model", prompt: "Qual carro você tem em mente?", summary: "Modelo de carro", kind: "text", placeholder: "Ex.: Onix, Corolla ou ainda não definido" },
       condition, value("Até qual valor você pretende investir no carro?"), initial, monthly,
     ],
   },
   {
-    id: "moto", label: "Quero conquistar minha moto", interest: "Moto",
+    id: "moto", label: "Quero conquistar minha moto", interest: "Moto", icon: "motorcycle",
     questions: [
       { id: "model", prompt: "Qual moto você tem em mente?", summary: "Modelo de moto", kind: "text", placeholder: "Ex.: CG 160, XRE ou ainda não definido" },
       condition, value("Até qual valor você pretende investir na moto?"), initial, monthly,
     ],
   },
   {
-    id: "outras", label: "Conhecer outras modalidades", interest: "Outras modalidades",
+    id: "outras", label: "Conhecer outras modalidades", interest: "Outras modalidades", icon: "sparkles",
     questions: [
       { id: "goal", prompt: "Qual conquista você está planejando?", summary: "Objetivo", kind: "text", placeholder: "Ex.: serviços, reforma ou outro objetivo" },
       value("Qual valor de investimento você procura?"), monthly,
