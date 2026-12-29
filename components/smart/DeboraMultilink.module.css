@@ -47,3 +47,6 @@
 @media (hover:hover) { .link:hover { transform:translateY(-2px); background:#fffaf3; } .featured:hover { transform:translateY(-2px); background:#4e3829; } }
 @media (min-width:768px) { .page { padding-top:40px; } .scene { background-position:center 63%; } }
 @media (prefers-reduced-motion:reduce) { .scene { animation:none; transform:none; opacity:0; } .scene:first-child { opacity:1; } .link,.featured { transition:none; } }
+
+.intakeTrigger { width:100%; text-align:left; cursor:pointer; font-family:inherit; }
+.footer a:focus-visible { outline:3px solid #e4bf7d; outline-offset:3px; }
